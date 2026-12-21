@@ -1,0 +1,1916 @@
+[
+  {
+    "query_id": "Q35-001",
+    "query": "sensor_139 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair1",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_139"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-002",
+    "query": "哪个测点记录高压电网第一相电压有效值?",
+    "query_type": "natural",
+    "group_id": "pair1",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_139"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-003",
+    "query": "RMS voltage phase 1 HV grid 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair1",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_139"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-004",
+    "query": "sensor_140 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair1",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_140"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-005",
+    "query": "哪个测点记录高压电网第二相电压有效值?",
+    "query_type": "natural",
+    "group_id": "pair1",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_140"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-006",
+    "query": "RMS voltage phase 2 HV grid 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair1",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_140"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-007",
+    "query": "sensor_139 和 sensor_140 中哪个对应高压电网第一相电压有效值，另一个记录什么?",
+    "query_type": "confusable",
+    "group_id": "pair1",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_139",
+      "C.sensor_140"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-008",
+    "query": "sensor_128 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair2",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_128"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-009",
+    "query": "哪个测点记录高压电网第二相电流有效值?",
+    "query_type": "natural",
+    "group_id": "pair2",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_128"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-010",
+    "query": "RMS current phase 2 HV grid 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair2",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_128"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-011",
+    "query": "sensor_129 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair2",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_129"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-012",
+    "query": "哪个测点记录高压电网第三相电流有效值?",
+    "query_type": "natural",
+    "group_id": "pair2",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_129"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-013",
+    "query": "RMS current phase 3 HV grid 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair2",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_129"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-014",
+    "query": "sensor_128 和 sensor_129 中哪个对应高压电网第二相电流有效值，另一个记录什么?",
+    "query_type": "confusable",
+    "group_id": "pair2",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_128",
+      "C.sensor_129"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-015",
+    "query": "power_6 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair3",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.power_6"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-016",
+    "query": "哪个测点记录高压电网有功功率?",
+    "query_type": "natural",
+    "group_id": "pair3",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.power_6"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-017",
+    "query": "Active power HV grid 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair3",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.power_6"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-018",
+    "query": "reactive_power_122 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair3",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.reactive_power_122"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-019",
+    "query": "哪个测点记录高压电网无功功率?",
+    "query_type": "natural",
+    "group_id": "pair3",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.reactive_power_122"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-020",
+    "query": "Reactive power HV grid 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair3",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.reactive_power_122"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-021",
+    "query": "power_6 和 reactive_power_122 中哪个对应高压电网有功功率，另一个记录什么?",
+    "query_type": "confusable",
+    "group_id": "pair3",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.power_6",
+      "C.reactive_power_122"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-022",
+    "query": "sensor_217 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair4",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_217"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-023",
+    "query": "哪个测点记录轮毂24伏直流电压?",
+    "query_type": "natural",
+    "group_id": "pair4",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_217"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-024",
+    "query": "Voltage 24 VDC hub 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair4",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_217"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-025",
+    "query": "sensor_218 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair4",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_218"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-026",
+    "query": "哪个测点记录机舱24伏直流电压?",
+    "query_type": "natural",
+    "group_id": "pair4",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_218"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-027",
+    "query": "Voltage 24 VDC nacelle 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair4",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_218"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-028",
+    "query": "sensor_217 和 sensor_218 中哪个对应轮毂24伏直流电压，另一个记录什么?",
+    "query_type": "confusable",
+    "group_id": "pair4",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_217",
+      "C.sensor_218"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-029",
+    "query": "sensor_90 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair5",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_90"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-030",
+    "query": "哪个测点记录机舱纵向振动1?",
+    "query_type": "natural",
+    "group_id": "pair5",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_90"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-031",
+    "query": "Nacelle vibration longitudinal 1 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair5",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_90"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-032",
+    "query": "sensor_92 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair5",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_92"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-033",
+    "query": "哪个测点记录机舱横向振动1?",
+    "query_type": "natural",
+    "group_id": "pair5",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_92"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-034",
+    "query": "Nacelle vibration transverse 1 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair5",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_92"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-035",
+    "query": "sensor_90 和 sensor_92 中哪个对应机舱纵向振动1，另一个记录什么?",
+    "query_type": "confusable",
+    "group_id": "pair5",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_90",
+      "C.sensor_92"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-036",
+    "query": "sensor_228 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair6",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_228"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-037",
+    "query": "哪个测点记录发电机冷却水入口温度1?",
+    "query_type": "natural",
+    "group_id": "pair6",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_228"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-038",
+    "query": "Cooling water temp. generator inlet 1 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair6",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_228"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-039",
+    "query": "sensor_233 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair6",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_233"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-040",
+    "query": "哪个测点记录发电机冷却水出口温度1?",
+    "query_type": "natural",
+    "group_id": "pair6",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_233"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-041",
+    "query": "Cooling water temp. generator outlet 1 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair6",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_233"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-042",
+    "query": "sensor_228 和 sensor_233 中哪个对应发电机冷却水入口温度1，另一个记录什么?",
+    "query_type": "confusable",
+    "group_id": "pair6",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_228",
+      "C.sensor_233"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-043",
+    "query": "sensor_117 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair7",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_117"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-044",
+    "query": "哪个测点记录齿轮箱油压入口1?",
+    "query_type": "natural",
+    "group_id": "pair7",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_117"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-045",
+    "query": "Gearbox oil pressure input 1 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair7",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_117"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-046",
+    "query": "sensor_118 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair7",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_118"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-047",
+    "query": "哪个测点记录齿轮箱油压入口2?",
+    "query_type": "natural",
+    "group_id": "pair7",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_118"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-048",
+    "query": "Gearbox oil pressure input 2 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair7",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_118"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-049",
+    "query": "sensor_117 和 sensor_118 中哪个对应齿轮箱油压入口1，另一个记录什么?",
+    "query_type": "confusable",
+    "group_id": "pair7",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_117",
+      "C.sensor_118"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-050",
+    "query": "sensor_189 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair8",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_189"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-051",
+    "query": "哪个测点记录齿轮箱入口油温1?",
+    "query_type": "natural",
+    "group_id": "pair8",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_189"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-052",
+    "query": "Gearbox oil inlet temperature 1 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair8",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_189"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-053",
+    "query": "sensor_190 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair8",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_190"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-054",
+    "query": "哪个测点记录齿轮箱入口油温2?",
+    "query_type": "natural",
+    "group_id": "pair8",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_190"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-055",
+    "query": "Gearbox oil inlet temperature 2 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair8",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_190"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-056",
+    "query": "sensor_189 和 sensor_190 中哪个对应齿轮箱入口油温1，另一个记录什么?",
+    "query_type": "confusable",
+    "group_id": "pair8",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "C.sensor_189",
+      "C.sensor_190"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-057",
+    "query": "sensor_199 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair9",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_199"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-058",
+    "query": "哪个测点记录定子绕组U1温度?",
+    "query_type": "natural",
+    "group_id": "pair9",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_199"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-059",
+    "query": "Temperature of stator winding U1 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair9",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_199"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-060",
+    "query": "sensor_201 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair9",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_201"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-061",
+    "query": "哪个测点记录定子绕组V1温度?",
+    "query_type": "natural",
+    "group_id": "pair9",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_201"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-062",
+    "query": "Temperature of stator winding V1 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair9",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_201"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-063",
+    "query": "sensor_199 和 sensor_201 中哪个对应定子绕组U1温度，另一个记录什么?",
+    "query_type": "confusable",
+    "group_id": "pair9",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_199",
+      "C.sensor_201"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-064",
+    "query": "sensor_12 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair10",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_12"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-065",
+    "query": "哪个测点记录轴1电池放电电流?",
+    "query_type": "natural",
+    "group_id": "pair10",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_12"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-066",
+    "query": "Battery discharge current axis 1 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair10",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_12"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-067",
+    "query": "sensor_14 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair10",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_14"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-068",
+    "query": "哪个测点记录轴3电池放电电流?",
+    "query_type": "natural",
+    "group_id": "pair10",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_14"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-069",
+    "query": "Battery discharge current axis 3 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair10",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_14"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-070",
+    "query": "sensor_12 和 sensor_14 中哪个对应轴1电池放电电流，另一个记录什么?",
+    "query_type": "confusable",
+    "group_id": "pair10",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_12",
+      "C.sensor_14"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-071",
+    "query": "sensor_27 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair11",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_27"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-072",
+    "query": "哪个测点记录偏航电机A电流?",
+    "query_type": "natural",
+    "group_id": "pair11",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_27"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-073",
+    "query": "Current yaw motor A 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair11",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_27"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-074",
+    "query": "sensor_28 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair11",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_28"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-075",
+    "query": "哪个测点记录偏航电机B电流?",
+    "query_type": "natural",
+    "group_id": "pair11",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_28"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-076",
+    "query": "Current yaw motor B 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair11",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_28"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-077",
+    "query": "sensor_27 和 sensor_28 中哪个对应偏航电机A电流，另一个记录什么?",
+    "query_type": "confusable",
+    "group_id": "pair11",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_27",
+      "C.sensor_28"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-078",
+    "query": "sensor_23 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair12",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_23"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-079",
+    "query": "哪个测点记录水冷却器泵1电流?",
+    "query_type": "natural",
+    "group_id": "pair12",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_23"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-080",
+    "query": "Current water cooler pump 1 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair12",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_23"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-081",
+    "query": "sensor_24 的物理说明和单位是什么?",
+    "query_type": "exact_sensor",
+    "group_id": "pair12",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_24"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-082",
+    "query": "哪个测点记录水冷却器泵2电流?",
+    "query_type": "natural",
+    "group_id": "pair12",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_24"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-083",
+    "query": "Current water cooler pump 2 对应哪个基础信号?",
+    "query_type": "cross_language",
+    "group_id": "pair12",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_24"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-084",
+    "query": "sensor_23 和 sensor_24 中哪个对应水冷却器泵1电流，另一个记录什么?",
+    "query_type": "confusable",
+    "group_id": "pair12",
+    "split": "draft_reserved",
+    "candidate_doc_ids": [
+      "C.sensor_23",
+      "C.sensor_24"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-085",
+    "query": "电压不平衡需要哪些测量信息?",
+    "query_type": "natural",
+    "group_id": "concept1",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "power.balance"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-086",
+    "query": "三相不对称可只用单相电压判断吗?",
+    "query_type": "synonym",
+    "group_id": "concept1",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "power.balance"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-087",
+    "query": "voltage imbalance 与正负序有什么关系?",
+    "query_type": "cross_language",
+    "group_id": "concept1",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "power.balance"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-088",
+    "query": "电压有效值和波动程度如何区分?",
+    "query_type": "multi_source",
+    "group_id": "concept2",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "power.rms",
+      "stats.spread"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-089",
+    "query": "均方根和离散程度能互相替代吗?",
+    "query_type": "synonym",
+    "group_id": "concept2",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "power.rms",
+      "stats.spread"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-090",
+    "query": "RMS voltage 与 standard deviation 有何区别?",
+    "query_type": "cross_language",
+    "group_id": "concept2",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "power.rms",
+      "stats.spread"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-091",
+    "query": "十分钟内的最大值能反映整个分布吗?",
+    "query_type": "multi_source",
+    "group_id": "concept3",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "care.window",
+      "stats.spread"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-092",
+    "query": "同一时段均值和标准差分别表示什么?",
+    "query_type": "synonym",
+    "group_id": "concept3",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "care.window",
+      "stats.spread"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-093",
+    "query": "SCADA 的 avg 和 std 如何一起看?",
+    "query_type": "cross_language",
+    "group_id": "concept3",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "care.window",
+      "stats.spread"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-094",
+    "query": "重构误差高就能确认故障吗?",
+    "query_type": "multi_source",
+    "group_id": "concept4",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "ae.error",
+      "ae.alert"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-095",
+    "query": "重构残差能直接定位损坏部件吗?",
+    "query_type": "synonym",
+    "group_id": "concept4",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "ae.error",
+      "ae.alert"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-096",
+    "query": "reconstruction error 是故障诊断吗?",
+    "query_type": "cross_language",
+    "group_id": "concept4",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "ae.error",
+      "ae.alert"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-097",
+    "query": "多个测点一起突变需要核实什么?",
+    "query_type": "multi_source",
+    "group_id": "concept5",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "scada.shift",
+      "scada.regressor"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-098",
+    "query": "共同输入漂移会影响几个校正通道吗?",
+    "query_type": "synonym",
+    "group_id": "concept5",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "scada.shift",
+      "scada.regressor"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-099",
+    "query": "sensor drift 会干扰其他测点吗?",
+    "query_type": "cross_language",
+    "group_id": "concept5",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "scada.shift",
+      "scada.regressor"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-100",
+    "query": "状态码长期不更新应核对什么?",
+    "query_type": "natural",
+    "group_id": "concept6",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "care.zeros"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-101",
+    "query": "通信中断时零读数有什么局限?",
+    "query_type": "synonym",
+    "group_id": "concept6",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "care.zeros"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-102",
+    "query": "missing data 可表现为零值吗?",
+    "query_type": "cross_language",
+    "group_id": "concept6",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "care.zeros"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-103",
+    "query": "匿名通道如何查出物理单位?",
+    "query_type": "natural",
+    "group_id": "concept7",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "care.fields"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-104",
+    "query": "怎么把测点编号对应到量纲?",
+    "query_type": "synonym",
+    "group_id": "concept7",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "care.fields"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-105",
+    "query": "feature description 怎样帮助识别匿名信号?",
+    "query_type": "cross_language",
+    "group_id": "concept7",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "care.fields"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-106",
+    "query": "维护后的信号跳变可能触发误报吗?",
+    "query_type": "multi_source",
+    "group_id": "concept8",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "ae.alert",
+      "scada.shift"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-107",
+    "query": "设定改变与告警同时出现应该核对什么?",
+    "query_type": "synonym",
+    "group_id": "concept8",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "ae.alert",
+      "scada.shift"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-108",
+    "query": "change point 和 false positive 如何联系起来?",
+    "query_type": "cross_language",
+    "group_id": "concept8",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "ae.alert",
+      "scada.shift"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-109",
+    "query": "标准差会被少量极端点影响吗?",
+    "query_type": "natural",
+    "group_id": "concept9",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "stats.spread"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-110",
+    "query": "离散程度变大能判断均值的方向吗?",
+    "query_type": "synonym",
+    "group_id": "concept9",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "stats.spread"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-111",
+    "query": "standard deviation 的量纲是什么?",
+    "query_type": "cross_language",
+    "group_id": "concept9",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "stats.spread"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-112",
+    "query": "重构误差同时升高可能有共用输入吗?",
+    "query_type": "multi_source",
+    "group_id": "concept10",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "ae.error",
+      "scada.regressor"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-113",
+    "query": "多路残差能独立指向多个部件吗?",
+    "query_type": "synonym",
+    "group_id": "concept10",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "ae.error",
+      "scada.regressor"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-114",
+    "query": "Autoencoder 多测点异常如何核对共享信号?",
+    "query_type": "cross_language",
+    "group_id": "concept10",
+    "split": "draft_dev",
+    "candidate_doc_ids": [
+      "ae.error",
+      "scada.regressor"
+    ],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-115",
+    "query": "日食是怎样形成的?",
+    "query_type": "out_of_domain",
+    "group_id": "out_of_domain",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-116",
+    "query": "水星的轨道周期是多少?",
+    "query_type": "out_of_domain",
+    "group_id": "out_of_domain",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-117",
+    "query": "如何制作提拉米苏?",
+    "query_type": "out_of_domain",
+    "group_id": "out_of_domain",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-118",
+    "query": "古典诗词如何押韵?",
+    "query_type": "out_of_domain",
+    "group_id": "out_of_domain",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-119",
+    "query": "How does photosynthesis work?",
+    "query_type": "out_of_domain",
+    "group_id": "out_of_domain",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-120",
+    "query": "象棋将军有哪些规则?",
+    "query_type": "out_of_domain",
+    "group_id": "out_of_domain",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-121",
+    "query": "如何给相机设置白平衡?",
+    "query_type": "out_of_domain",
+    "group_id": "out_of_domain",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-122",
+    "query": "二次方程怎么求根?",
+    "query_type": "out_of_domain",
+    "group_id": "out_of_domain",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-123",
+    "query": "意大利面需要煮多久?",
+    "query_type": "out_of_domain",
+    "group_id": "out_of_domain",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-124",
+    "query": "如何调音小提琴?",
+    "query_type": "out_of_domain",
+    "group_id": "out_of_domain",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-125",
+    "query": "鲸鱼如何呼吸?",
+    "query_type": "out_of_domain",
+    "group_id": "out_of_domain",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-126",
+    "query": "月球表面有多少陨石坑?",
+    "query_type": "out_of_domain",
+    "group_id": "out_of_domain",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-127",
+    "query": "偏航电机安装螺栓扭矩是多少?",
+    "query_type": "insufficient",
+    "group_id": "insufficient",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-128",
+    "query": "提供本机组叶片更换工单?",
+    "query_type": "insufficient",
+    "group_id": "insufficient",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-129",
+    "query": "列出变流器维修步骤?",
+    "query_type": "insufficient",
+    "group_id": "insufficient",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-130",
+    "query": "齿轮箱滤芯备件料号是什么?",
+    "query_type": "insufficient",
+    "group_id": "insufficient",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-131",
+    "query": "液压泵拆装需要哪款工具?",
+    "query_type": "insufficient",
+    "group_id": "insufficient",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-132",
+    "query": "提供机舱电池维修手册页码?",
+    "query_type": "insufficient",
+    "group_id": "insufficient",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-133",
+    "query": "sensor_999999_avg 的测量单位是什么?",
+    "query_type": "insufficient",
+    "group_id": "insufficient",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-134",
+    "query": "查询同机组未审核的历史故障案例?",
+    "query_type": "insufficient",
+    "group_id": "insufficient",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-135",
+    "query": "轮毂检修步骤和油品型号是什么?",
+    "query_type": "insufficient",
+    "group_id": "insufficient",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-136",
+    "query": "只凭温度能确定故障根因吗?",
+    "query_type": "insufficient",
+    "group_id": "insufficient",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-137",
+    "query": "发电机轴承更换报价是多少?",
+    "query_type": "insufficient",
+    "group_id": "insufficient",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  },
+  {
+    "query_id": "Q35-138",
+    "query": "给出高压电网测点的维修记录编号?",
+    "query_type": "insufficient",
+    "group_id": "insufficient",
+    "split": "draft_dev",
+    "candidate_doc_ids": [],
+    "reviewed_relevant_doc_ids": [],
+    "relevance_grade": {},
+    "review_status": "pending",
+    "reviewer_notes": ""
+  }
+]

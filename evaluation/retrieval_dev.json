@@ -1,0 +1,8 @@
+[
+  {"query":"RMS 电压标准差","candidate_ids":["power.rms","stats.spread","care.window"]},
+  {"query":"sensor_140_std","candidate_ids":["C.sensor_140"]},
+  {"query":"voltage unbalance","candidate_ids":["power.balance"]},
+  {"query":"自编码器重构误差排名","candidate_ids":["ae.error"]},
+  {"query":"连续为零","candidate_ids":["care.zeros"]},
+  {"query":"量子隧穿效应","candidate_ids":[]}
+]

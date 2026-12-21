@@ -1,0 +1,8 @@
+[
+  {"query":"如何理解匿名时间的先后顺序","candidate_ids":["care.clock"]},
+  {"query":"跨机组比较风场共同变化","candidate_ids":["ae.peer"]},
+  {"query":"bearing temperature under changing load","candidate_ids":["scada.load"]},
+  {"query":"wind_speed_237_avg","candidate_ids":["C.wind_speed_237"]},
+  {"query":"非运行时段和维护停机","candidate_ids":["scada.stop"]},
+  {"query":"光纤衍射光栅","candidate_ids":[]}
+]

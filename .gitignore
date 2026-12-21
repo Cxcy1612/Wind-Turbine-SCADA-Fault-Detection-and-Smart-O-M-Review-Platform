@@ -80,3 +80,21 @@ data/
 # OS
 .DS_Store
 Thumbs.db
+
+# 本地 RAG 模型和派生向量
+/.rag_cache/
+/.rag_deps/
+
+# Phase 4A 独立依赖与本机会话日志
+/.agent_deps/
+/.agent_logs/
+
+# 仅提交可复用的代码、文档与成图，原始记录和机器生成的明细留在本机
+/.viz_deps/
+/research_visualization/.cache/
+/research_visualization/source_data/
+/research_visualization/*.zip
+/reports/
+*.log
+.env.*
+!.env.example

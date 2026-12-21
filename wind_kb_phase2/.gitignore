@@ -1,0 +1,4 @@
+# 根目录的 data/ 忽略规则也会隐藏原包知识卡。仅公开这一份已有的知识文件。
+!data/
+data/*
+!data/cards.jsonl

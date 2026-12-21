@@ -1,0 +1,20 @@
+[
+ {"id":"conflict","question":"为什么需要人工复核？","event":58,"intent":"evidence_conflict","tools":["get_event_evidence","search_knowledge_base"],"status":"conflicting_evidence","fusion":"review_required","contains":["正常","提前","人工复核"]},
+ {"id":"normal","question":"请分析 Event 49","intent":"event_analysis","tools":["get_event_evidence","search_knowledge_base"],"fusion":"normal","contains":["正常"]},
+ {"id":"anomaly","question":"请分析 Event 55","intent":"event_analysis","tools":["get_event_evidence","search_knowledge_base"],"fusion":"anomaly","contains":["异常"]},
+ {"id":"gap","question":"数据间断能证明设备停机吗？","event":36,"intent":"data_quality_query","tools":["get_event_evidence","search_knowledge_base"],"status":"insufficient_evidence","fusion":"anomaly","contains":["144","不能证明"]},
+ {"id":"sensor","question":"sensor_140_std 是什么？","intent":"sensor_analysis","tools":["get_sensor_description"],"status":"sufficient","contains":["phase 2 HV grid","标准差"]},
+ {"id":"phase","question":"高压电网第二相电压波动意味着什么？","intent":"knowledge_query","tools":["search_knowledge_base"],"status":"sufficient","doc":"C.sensor_140"},
+ {"id":"balance_en","question":"voltage unbalance","intent":"knowledge_query","tools":["search_knowledge_base"],"status":"sufficient","doc":"power.balance"},
+ {"id":"balance_cn","question":"什么是电压不平衡？","intent":"knowledge_query","tools":["search_knowledge_base"],"status":"sufficient","doc":"power.balance"},
+ {"id":"bad_sensor","question":"sensor_999999_std 是什么？","intent":"sensor_analysis","tools":["get_sensor_description"],"status":"insufficient_evidence","stop":"sensor_not_found"},
+ {"id":"bad_event","question":"分析 Event 999999","intent":"event_analysis","tools":["get_event_evidence"],"status":"insufficient_evidence","stop":"event_not_found"},
+ {"id":"missing_manual","question":"齿轮箱维修扭矩是多少？","intent":"knowledge_query","tools":["search_knowledge_base"],"status":"insufficient_evidence","contains":["缺少"]},
+ {"id":"outside","question":"量子隧穿效应是什么？","intent":"out_of_domain","tools":[],"status":"out_of_domain","stop":"out_of_domain"},
+ {"id":"overview","question":"Event 49 概览","intent":"event_overview","tools":["get_fusion_result"],"fusion":"normal"},
+ {"id":"warning","question":"Event 58 是否有提前预警？","intent":"early_warning_analysis","tools":["get_early_warning"],"contains":["8.1736","6 小时"]},
+ {"id":"cause","question":"Event 55 的故障原因是什么？","intent":"fault_explanation","tools":["get_event_evidence","search_knowledge_base"],"fusion":"anomaly","contains":["核实"]},
+ {"id":"cases","question":"Event 36 有没有相似案例？","intent":"historical_case_query","tools":["get_event_metadata","search_historical_cases"],"status":"insufficient_evidence"},
+ {"id":"missing_event","question":"它为什么需要人工复核？","intent":"evidence_conflict","tools":[],"stop":"missing_context"},
+ {"id":"ambiguous","question":"它呢？","intent":"unknown","tools":[],"stop":"missing_context"}
+]

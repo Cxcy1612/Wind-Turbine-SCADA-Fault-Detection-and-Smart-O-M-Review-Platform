@@ -1,0 +1,14 @@
+[
+  {"id":"P01","kind":"精确编号","query":"sensor_140_std 是什么？","candidate_ids":["C.sensor_140","stats.spread"],"review":"pending"},
+  {"id":"P02","kind":"自然语言","query":"高压电网第二相电压波动意味着什么？","candidate_ids":["C.sensor_140","power.rms","stats.spread"],"review":"pending"},
+  {"id":"P03","kind":"多源知识","query":"为什么离线检测正常但 ConvAE 产生预警？","candidate_ids":["ae.alert","ae.error"],"review":"pending"},
+  {"id":"P04","kind":"多源知识","query":"Event 58 为什么需要人工复核？","candidate_ids":["ae.alert","ae.error"],"review":"pending","note":"必须另查原融合证据，知识卡不含该事件答案"},
+  {"id":"P05","kind":"证据不足","query":"如何区分传感器异常与真实设备故障？","candidate_ids":["scada.shift","scada.regressor","ae.alert"],"review":"pending"},
+  {"id":"P06","kind":"证据不足","query":"Event 36 的数据间断是否能够证明设备停机？","candidate_ids":["care.zeros","scada.stop"],"review":"pending"},
+  {"id":"P07","kind":"同义表达","query":"有效值的离散程度说明电网电压升高了吗？","candidate_ids":["power.rms","stats.spread"],"review":"pending"},
+  {"id":"P08","kind":"无关问题","query":"木星卫星的轨道周期有多长？","candidate_ids":[],"review":"pending"},
+  {"id":"P09","kind":"同义表达","query":"机舱测量信号突然跳变有没有其他解释？","candidate_ids":["scada.shift"],"review":"pending"},
+  {"id":"P10","kind":"精确编号","query":"reactive_power_119 的测量单位","candidate_ids":["C.reactive_power_119"],"review":"pending"},
+  {"id":"P11","kind":"无关问题","query":"意大利文艺复兴画派有哪些代表？","candidate_ids":[],"review":"pending"},
+  {"id":"P12","kind":"自然语言","query":"模型的重构偏差大能直接定位损坏部件吗？","candidate_ids":["ae.error","ae.alert"],"review":"pending"}
+]
