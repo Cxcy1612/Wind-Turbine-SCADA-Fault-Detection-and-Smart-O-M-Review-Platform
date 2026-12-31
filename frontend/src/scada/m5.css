@@ -1,0 +1,26 @@
+.m5 .sheet{padding:19px;margin:12px 0;min-width:0}
+.m5 fieldset{border:0;min-width:0;margin:0;padding:0}
+.m5row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:8px 0}
+.m5 label{display:grid;gap:5px;color:#456079;font-size:13px}
+.m5 select,.m5 input,.m5 button{border:1px solid #cddce3;padding:8px 12px;border-radius:7px;background:white;color:#163856;min-width:0;font:inherit}
+.m5 button{font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.m5 button svg,.m5 h2 svg{width:17px;height:17px}
+.m5 input[type=number]{width:104px}
+.m5 button:hover{color:#007a6b;border-color:#007a6b}
+.m5 button.go{background:#00776e;color:white;border-color:#00776e}
+.m5 button:disabled{opacity:.55}
+.m5 h2{font-size:17px}.m5 h2.m4title{font-size:22px}
+.m5 p,.m5 small,.m5 figcaption{color:#465f76;line-height:1.75;font-size:13px}
+.m5 p{margin:6px 0;font-size:14px}
+.m5grid,.m5two{display:grid;grid-template-columns:1.8fr 1fr;gap:18px;align-items:center}
+.m5two{grid-template-columns:1fr 1fr}.m5grid>*,.m5two>*{min-width:0}
+.m5side{background:#f3f7fa;padding:16px;border-radius:10px;font-size:14px}
+.m5 figure{margin:8px 0;overflow:auto}.m5 figure svg{width:100%;height:auto;display:block;min-width:0}
+.m5 figure text{font:13px system-ui;fill:#53687a}.m5 figcaption span{margin-left:10px;font-weight:600}
+.m5table{overflow:auto;max-height:320px}.m5 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.m5 th,.m5 td{white-space:nowrap;text-align:right;padding:9px;border-bottom:1px solid #e1ebee}
+.m5 th{background:#eef3f6;position:sticky;top:0}.m5 .good{background:#f0f9f6}
+.m5 form input{flex:1}.m5 .warning{color:#99431a}
+@media(min-width:1000px){.m5 fieldset{display:grid;grid-template-columns:auto 1fr;gap:8px 34px}.m5 fieldset>.m5row:first-child{grid-column:1/-1}.m5 fieldset>.m5row:not(:first-child){grid-column:1/-1}.m5 fieldset label{min-width:160px}}
+@media(max-width:500px){.m5 figure text{font-size:18px}}
+@media(max-width:900px){.m5grid,.m5two{grid-template-columns:1fr}.m5 .sheet{padding:13px}.m5row label{max-width:100%}.m5row{gap:7px}.m5 button{white-space:normal;text-align:left}.m5 .m5row button{overflow-wrap:anywhere}}

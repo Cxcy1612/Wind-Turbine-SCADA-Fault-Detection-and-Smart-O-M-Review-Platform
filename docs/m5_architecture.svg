@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 815" role="img" aria-label="机组对标与虚拟传感器">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#466575"/></marker></defs>
+<style>text{font:17px 'Microsoft YaHei',sans-serif;fill:#23415a}.title{font-weight:bold;font-size:28px}.name{font-weight:bold;font-size:18px}.detail{font-size:16px;fill:#455f71}.arrow{stroke:#466575;stroke-width:1.7;fill:none;marker-end:url(#arrow)}</style>
+<rect width="100%" height="100%" fill="#f6f9fb"/>
+<text class="title" x="36" y="50">机组对标与虚拟传感器</text>
+<text class="detail" x="36" y="84">M5　/　只读 SCADA 与独立实验数据流</text>
+<rect x="36" y="118" width="310" height="94" rx="10" stroke="#a1baca" fill="#eef4fc"/><text text-anchor="middle" x="191" y="154" class="name">本地 CARE 数据与字典</text><text text-anchor="middle" x="191" y="183" class="detail">原始文件只读 · 文件独立时间轴</text>
+<rect x="455" y="118" width="310" height="94" rx="10" stroke="#a1baca" fill="#eef4fc"/><text text-anchor="middle" x="610" y="154" class="name">M5 白名单投影</text><text text-anchor="middle" x="610" y="183" class="detail">核实物理量、哈希、十分钟格</text>
+<rect x="874" y="118" width="310" height="94" rx="10" stroke="#a1baca" fill="#eef4fc"/><text text-anchor="middle" x="1029" y="154" class="name">M2 异步任务</text><text text-anchor="middle" x="1029" y="183" class="detail">会话归属、版本、取消与恢复</text>
+<path class="arrow" d="M346 165H455" />
+<path class="arrow" d="M874 165H765" />
+<path class="arrow" d="M610 212V245H301V279" />
+<path class="arrow" d="M610 245H919V279" />
+<rect x="36" y="279" width="530" height="94" rx="10" stroke="#a1baca" fill="#ddf3eb"/><text text-anchor="middle" x="301" y="315" class="name">compare_operating_profiles</text><text text-anchor="middle" x="301" y="344" class="detail">按运行状态和风速分箱 · 有效格与连续六格波动</text>
+<rect x="654" y="279" width="530" height="94" rx="10" stroke="#a1baca" fill="#fcf1dc"/><text text-anchor="middle" x="919" y="315" class="name">evaluate_virtual_sensor</text><text text-anchor="middle" x="919" y="344" class="detail">文件内时序切分 · 独立校准 · 四组遮挡</text>
+<path class="arrow" d="M301 373V415" />
+<path class="arrow" d="M919 373V415" />
+<rect x="36" y="415" width="530" height="94" rx="10" stroke="#a1baca" fill="#ddf3eb"/><text text-anchor="middle" x="301" y="451" class="name">各文件独立统计 → 共同风速箱</text><text text-anchor="middle" x="301" y="480" class="detail">每箱同权 · 比较相对功率 P50 · 不按输出功率选样</text>
+<rect x="654" y="415" width="530" height="94" rx="10" stroke="#a1baca" fill="#fcf1dc"/><text text-anchor="middle" x="919" y="451" class="name">独立输入 → 冻结估计 → 读取评分真值</text><text text-anchor="middle" x="919" y="480" class="detail">训练中位数、短缺口前值、双变量与多变量 Ridge</text>
+<path class="arrow" d="M301 509V554" />
+<path class="arrow" d="M919 509V554" />
+<rect x="36" y="554" width="1148" height="94" rx="10" stroke="#a1baca" fill="#eef4fc"/><text text-anchor="middle" x="610" y="590" class="name">Evidence Gate   /   SQLite</text><text text-anchor="middle" x="610" y="619" class="detail">核验文件、工具、作用域与结果摘要　·　估计和评分分表存储　·　不回流至原检测与回放</text>
+<path class="arrow" d="M610 648V688" />
+<rect x="36" y="688" width="1148" height="94" rx="10" stroke="#a1baca" fill="#ddf3eb"/><text text-anchor="middle" x="610" y="724" class="name">Vue 3 工作台   /   本地 LangGraph 问答</text><text text-anchor="middle" x="610" y="753" class="detail">SSE 进度、证据定位、逐箱与逐点 CSV、真实缺测说明</text>
+</svg>

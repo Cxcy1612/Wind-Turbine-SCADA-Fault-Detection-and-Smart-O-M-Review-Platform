@@ -1,0 +1,16 @@
+{
+  "name": "fault-review",
+  "when": "三路独立检测和知识解释",
+  "tools": [
+    "get_offline_prediction",
+    "get_streaming_episodes",
+    "get_early_warning",
+    "search_knowledge_base"
+  ],
+  "steps": [
+    "核对事件边界与来源，分别报告"
+  ],
+  "evidence": "当前文件版本与范围内可复算的工具记录和引用",
+  "missing": "未对齐则列为不可用",
+  "forbid": "合并为故障定论"
+}

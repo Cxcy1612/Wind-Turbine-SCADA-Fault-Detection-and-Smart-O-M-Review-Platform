@@ -1,6 +1,9 @@
 """独立 Phase 4B 图。规则路径和模型路径共用 4A 执行器、证据校验器和会话机制。"""
 import re
 from time import perf_counter
+from contextlib import nullcontext
+from threading import RLock
+from .turns import RunField, current_run
 from langgraph.graph import StateGraph,START,END
 
 from ..llm.answer_validator import render,validate_answer
@@ -12,6 +15,7 @@ from ..llm.selection import validate_selection,evidence_seal
 from ..llm.deepseek_client import DeepSeekClient
 from ..llm.mock_client import MockClient
 from ..llm.usage_tracker import UsageTracker
+from .governance import entered_at,active,Fault
 from ..llm.validation import ValidationError,debug_view,validation_record,diagnostics
 from . import planner,memory,router,evidence_validator
 from .executor import execute
@@ -61,36 +65,42 @@ def build_workflow(mode="rule",config=None,llm=None,client=None):
 
 
 class LLMWorkflow(Workflow):
+    tracker = RunField()
+    dialogue = RunField()
+    _previews = RunField()
+    _decision_previews = RunField()
+
     def __init__(self,mode,config,llm,client=None):
         if mode not in {"llm_report","llm_agent"}:
             raise ValueError("未知执行模式")
         if llm.provider=="deepseek" and not llm.allow_remote and not llm.dry_run:
             raise ValueError("真实模型须显式指定 --allow-remote，预览请使用 --dry-run")
         self.mode,self.llm=mode,llm
+        # 外部注入的测试客户端可能按序消费可变脚本。仅这些实例保留整个调用的互斥。
+        self._custom_client_guard = RLock() if client is not None else None
         self.client=MockClient() if llm.dry_run else (client or (
             DeepSeekClient(llm) if llm.provider=="deepseek" else MockClient()))
         if self.client.provider=="deepseek" and (not llm.allow_remote or llm.provider!="deepseek"):
             raise ValueError("未授权远端客户端")
         super().__init__(config)
 
-    def run(self,query,event_id=None,session_id=None):
-        with self.lock:
-            try:
-                if session_id is not None and (not isinstance(session_id,str) or sensitive(session_id)):
-                    raise ValueError("会话标识无效")
-                result=super().run(clean_question(query),event_id,session_id)
-                result["usage"]["total_latency_ms"]=result["latency_ms"]
-                if self.llm.debug_validation:
-                    # super().run 已完成检查点和轨迹写入。脱敏预览只供本次终端查看。
-                    result["validation_debug"]=self._previews
-                if self.llm.debug_decision:
-                    result["decision_debug"]=self._decision_previews
-                return result
-            finally:
-                # 原始协议历史不进入 LangGraph 会话，不保留跨轮工具参数或生成草稿。
-                self.dialogue=None
-                self._previews=[]
-                self._decision_previews=[]
+    def run(self,query,event_id=None,session_id=None,*,cancel=None):
+        clock=entered_at.set(entered_at.get() or perf_counter())
+        token = current_run.set({})
+        try:
+            if session_id is not None and (not isinstance(session_id,str) or sensitive(session_id)):
+                raise ValueError("会话标识无效")
+            with self._custom_client_guard or nullcontext():
+                result=super().run(clean_question(query),event_id,session_id,cancel=cancel)
+            result["usage"]["total_latency_ms"]=result["latency_ms"]
+            if self.llm.debug_validation:
+                result["validation_debug"]=self._previews
+            if self.llm.debug_decision:
+                result["decision_debug"]=self._decision_previews
+            return result
+        finally:
+            current_run.reset(token)
+            entered_at.reset(clock)
 
     def parse_request(self,s):
         self._previews=[]
@@ -222,8 +232,14 @@ class LLMWorkflow(Workflow):
             change=execute(s,self.specs,self.config)
         else:
             error=s["denied"]
+            ctrl=active.get()
+            if ctrl:
+                from .governance import fingerprint
+                denied=ctrl.begin("unregistered",fingerprint("denied",{"reason":error},ctrl.scope))
+                ctrl.finish(denied,error=error)
             history=dict(tool_name=s["current_task"]["tool"],arguments={},summary={},cache_hit=False,
                          execution_time_ms=0.,error_code=error,parameters_valid=False)
+            if ctrl:history.update({k:v for k,v in denied.items() if k!="tool"})
             change=dict(result={"error":error},stats=dict(s["stats"],tool_calls=s["stats"]["tool_calls"]+1),
                         tool_history=s["tool_history"]+[history],routing_reason="请求未通过本地授权")
         cid=s["current_task"].get("call_id")
@@ -276,6 +292,10 @@ class LLMWorkflow(Workflow):
         data={**s,**change}
         if not s["rule_path"]:
             self.dialogue.feedback(data,s["current_task"],s["denied"])
+        if active.get() and active.get().stop:
+            reason=active.get().stop
+            return go("local_report",**{**change,"requires_human_review":True},
+                      stop_reason="no_progress" if reason in {"repeat","periodic"} else reason)
         if s["pending_tasks"] and not (s["rule_path"] and s["errors"]):
             return go("check_budget",**change)
         if s["rule_path"]:
@@ -387,7 +407,8 @@ class LLMWorkflow(Workflow):
     def local_report(self,s):
         reasons=s["fallback_reasons"]
         if not reasons and s["stop_reason"] in {"no_progress","time_budget","tool_error","step_budget",
-                                                  "tool_budget","supplement_budget"}:
+                                                  "tool_budget","supplement_budget","tool_timeout","cancelled",
+                                                  "consecutive_errors","circuit_open"}:
             reasons=[s["stop_reason"]]
         return go("finalize",final_answer=self.generator.generate(s),generation="rule",fallback_reasons=reasons,
                   report_provenance=dict(decision_source="rule",facts_source="local_evidence",
@@ -425,7 +446,12 @@ class LLMWorkflow(Workflow):
             try:
                 if name not in ("parse_request","local_report","finalize") and not self.tracker.remaining()["seconds"]:
                     raise LLMError("time_budget")
+                if active.get():active.get().steps=max(active.get().steps,s["current_step"])
+                if active.get() and name not in ("parse_request","local_report","finalize"):
+                    active.get().check()
                 change=getattr(self,name)(s)
+            except Fault as exc:
+                change=go("local_report",stop_reason=exc.code,requires_human_review=True,fallback_reasons=[exc.code])
             except LLMError as exc:
                 change=self.fallback(s,exc.code)
             step=s["current_step"]+1
@@ -433,6 +459,10 @@ class LLMWorkflow(Workflow):
                 change.update(next_node="local_report",stop_reason="step_budget",requires_human_review=True)
             data={**s,**change,"current_step":step}
             tool=data["tool_history"][-1] if name=="execute_tools" and change.get("tool_history") else {}
+            if tool and "remaining" in tool:
+                rem=self.tracker.remaining()
+                rem["seconds"]=min(rem["seconds"],tool["remaining"]["seconds"])
+                tool["remaining"].update(rem)
             row=record(data,name,(perf_counter()-start)*1000,tool)
             row.update(llm_calls=self.tracker.calls[before:],fallbacks=data["fallback_reasons"],
                        answer_errors=data["answer_errors"],mode=self.mode,provider=self.client.provider,

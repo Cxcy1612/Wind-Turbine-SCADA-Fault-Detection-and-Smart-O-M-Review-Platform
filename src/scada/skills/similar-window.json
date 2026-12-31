@@ -1,0 +1,14 @@
+{
+  "name": "similar-window",
+  "when": "相似历史和后续",
+  "tools": [
+    "search_similar_windows",
+    "get_window_followup"
+  ],
+  "steps": [
+    "以本文件截止时刻检索，再读历史续段"
+  ],
+  "evidence": "当前文件版本与范围内可复算的工具记录和引用",
+  "missing": "不够连续时拒绝",
+  "forbid": "用未来值选片段"
+}

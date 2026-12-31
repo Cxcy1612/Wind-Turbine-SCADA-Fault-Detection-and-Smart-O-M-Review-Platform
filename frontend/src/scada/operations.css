@@ -1,0 +1,28 @@
+.op-home{color:white;text-decoration:none}
+.operations{display:grid;grid-template-columns:176px minmax(0,1fr);gap:22px;padding:22px 0 80px;color:#12364e}
+.operations aside{display:flex;flex-direction:column;align-self:start;gap:4px}
+.operations aside a{padding:10px 13px;text-decoration:none;font-size:14px;color:#345367;border-radius:7px;white-space:nowrap}
+.operations aside a.active,.operations aside a:hover{background:#d7eee9;color:#006358;font-weight:650}
+.operations main{min-width:0;width:100%;padding:0;overflow-wrap:anywhere}
+.operations .sheet{padding:20px;margin:13px 0;border:1px solid #dae5ec;background:white}
+.operations h3{margin:3px 0 10px}.operations p,.operations small{font-size:14px;line-height:1.75;color:#486375;margin:8px 0}
+.orow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 0}
+.operations button,.operations input,.operations select,.operations textarea{border:1px solid #c4d6dd;border-radius:7px;background:white;color:#234860;padding:9px 12px;max-width:100%;font:inherit;font-size:14px}
+.operations textarea{width:100%;margin:6px 0;line-height:1.7}
+.operations button,.operations code{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.operations button:hover,.operations .primary{background:#08786d;color:white}
+.operations svg:not(figure svg){width:16px;height:16px;vertical-align:middle}
+.operations details{padding:10px;background:#f4f8fa;margin-top:8px}
+.operations summary{cursor:pointer;color:#185870;font-size:14px}
+.operations code{font-size:12px;color:#135f66}.operations pre{font-size:12px;max-height:240px;overflow:auto;white-space:pre-wrap}
+.otable,.otrace,.obars{overflow:auto;max-height:410px}
+.operations table{width:100%;font-size:13px;border-collapse:collapse}
+.operations td,.operations th{padding:10px;text-align:left;border-bottom:1px solid #dce8ef;min-width:92px}
+.operations th{background:#e9f2f5;position:sticky;top:0}
+.operations .chosen{background:#edfbf7}.operations a{color:#00746a}
+.operations progress{flex:1;accent-color:#008878}
+.obars button{display:flex;gap:12px;width:100%;padding:5px;border:none}
+.obars i{height:10px;background:#269b88;border-radius:2px}
+.operations figure{margin:10px 0}.operations figure svg{width:100%;max-height:330px;font:12px system-ui}
+.operations figcaption{font-size:13px}.operations figcaption span{margin-left:12px}
+@media(max-width:850px){.operations{display:block;padding-top:6px}.operations aside{flex-direction:row;overflow-x:auto}.operations .sheet{padding:12px}.operations code{overflow-wrap:anywhere;word-break:break-all}.operations .orow{gap:6px}.operations td{padding:6px}}

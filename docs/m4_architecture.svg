@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 692" width="1200" height="692" role="img"><title>M4　同一时间轴上的相似历史检索</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#356477"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#183852;text-anchor:middle;font-size:18px}.name{font-size:20px;font-weight:bold}.light{fill:#fff}.info{font-size:16px;fill:#446177}.link{fill:none;stroke:#356477;stroke-width:2;marker-end:url(#arrow)}</style>
+<rect width="100%" height="100%" fill="#f5f9fa"/><text x="600" y="46" style="font-size:28px;font-weight:bold">M4　同一时间轴上的相似历史检索</text>
+<g transform="translate(36 85)"><rect width="330" height="126" rx="10" stroke="#b4cdd1" fill="white"/><rect width="330" height="6" rx="3" fill="#008578"/><text x="165" y="40" class="name">01　Vue 圈选</text><text x="165" y="74" class="info">6 小时或 24 小时</text><text x="165" y="101" class="info">纯功率 / 功率与风速</text></g>
+<g transform="translate(435 85)"><rect width="330" height="126" rx="10" stroke="#b4cdd1" fill="white"/><rect width="330" height="6" rx="3" fill="#008578"/><text x="165" y="40" class="name">02　FastAPI</text><text x="165" y="74" class="info">本地身份、会话、文件及时间</text><text x="165" y="101" class="info">POST /api/similarity/jobs</text></g>
+<g transform="translate(834 85)"><rect width="330" height="126" rx="10" stroke="#b4cdd1" fill="white"/><rect width="330" height="6" rx="3" fill="#008578"/><text x="165" y="40" class="name">03　M2 后台任务</text><text x="165" y="74" class="info">SQLite 检查点 · SSE 进度</text><text x="165" y="101" class="info">取消、继续、重启恢复</text></g>
+<g transform="translate(834 277)"><rect width="330" height="126" rx="10" stroke="#b4cdd1" fill="white"/><rect width="330" height="6" rx="3" fill="#008578"/><text x="165" y="40" class="name">04　LangGraph 检索工具</text><text x="165" y="74" class="info">search_similar_windows</text><text x="165" y="101" class="info">同文件投影 · 固定窗口与预留续段</text></g>
+<g transform="translate(435 277)"><rect width="330" height="126" rx="10" stroke="#b4cdd1" fill="white"/><rect width="330" height="6" rx="3" fill="#008578"/><text x="165" y="40" class="name">05　两阶段排序</text><text x="165" y="74" class="info">12 段均值与统计量召回 16 段</text><text x="165" y="101" class="info">带宽约束 DTW 重排，最多 5 段</text></g>
+<g transform="translate(36 277)"><rect width="330" height="126" rx="10" stroke="#b4cdd1" fill="white"/><rect width="330" height="6" rx="3" fill="#008578"/><text x="165" y="40" class="name">06　Evidence Gate</text><text x="165" y="74" class="info">时间、缺口、重复、来源与版本</text><text x="165" y="101" class="info">冻结查询 Q 和证据 W1 至 W5</text></g>
+<g transform="translate(36 469)"><rect width="330" height="126" rx="10" stroke="#b4cdd1" fill="white"/><rect width="330" height="6" rx="3" fill="#008578"/><text x="165" y="40" class="name">07　独立时序问答</text><text x="165" y="74" class="info">LangGraph 选择追问意图</text><text x="165" y="101" class="info">只访问当前用户的活动任务</text></g>
+<g transform="translate(435 469)"><rect width="330" height="126" rx="10" stroke="#b4cdd1" fill="white"/><rect width="330" height="6" rx="3" fill="#008578"/><text x="165" y="40" class="name">08　两类证据</text><text x="165" y="74" class="info">BM25 仅检索已核验的派生摘要 D</text><text x="165" y="101" class="info">get_window_followup 读取续段 F</text></g>
+<g transform="translate(834 469)"><rect width="330" height="126" rx="10" stroke="#b4cdd1" fill="white"/><rect width="330" height="6" rx="3" fill="#008578"/><text x="165" y="40" class="name">09　展示与导出</text><text x="165" y="74" class="info">对齐叠图、差异、后续实测</text><text x="165" y="101" class="info">证据定位 · CSV · 工具记录</text></g>
+<path class="link" d="M366 148 H427"/>
+<path class="link" d="M765 148 H826"/>
+<path class="link" d="M999 211 V269"/>
+<path class="link" d="M834 340 H773"/>
+<path class="link" d="M435 340 H374"/>
+<path class="link" d="M201 403 V461"/>
+<path class="link" d="M366 532 H427"/>
+<path class="link" d="M765 532 H826"/>
+<text x="600" y="649">候选输入结束后预留一小时，整个区间早于查询首格。续段、状态和故障标签不参与排序。</text>
+</svg>

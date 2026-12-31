@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 from ..paths import PROJECT
+from .governance import Limits
 
 
 @dataclass(frozen=True)
@@ -9,11 +10,13 @@ class AgentConfig:
     max_tool_calls: int = 8
     max_supplements: int = 2
     max_steps: int = 56
-    log_dir: Path = PROJECT / ".agent_logs"
+    # 本地只读嵌入场景可显式禁用持久化，原 CLI 仍按默认位置记录脱敏轨迹。
+    log_dir: Path | None = PROJECT / ".agent_logs"
     allow_rerank: bool = True
     # 仅供同题检索对照。空值表示保持模型选择的模式和原有动态路由。
     retrieval_mode: str | None = None
     reuse_aggregate: bool = True
+    limits: Limits = Limits()
 
     def __post_init__(self):
         if self.retrieval_mode not in (None,"bm25","hybrid","hybrid_rerank"):

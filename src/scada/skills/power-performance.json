@@ -1,0 +1,15 @@
+{
+  "name": "power-performance",
+  "when": "同风速出力与持续偏低",
+  "tools": [
+    "analyze_power_gap"
+  ],
+  "steps": [
+    "核对运行状态",
+    "历史参照",
+    "连续格"
+  ],
+  "evidence": "当前文件版本与范围内可复算的工具记录和引用",
+  "missing": "状态未核实时拒绝",
+  "forbid": "等同限电或损失"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "data-quality",
+  "when": "覆盖、缺测与测点配对",
+  "tools": [
+    "inspect_quality",
+    "pair_temperature"
+  ],
+  "steps": [
+    "核对字典",
+    "时间格",
+    "有效配对"
+  ],
+  "evidence": "当前文件版本与范围内可复算的工具记录和引用",
+  "missing": "无温度单位不计算温差",
+  "forbid": "缺测证明停机"
+}

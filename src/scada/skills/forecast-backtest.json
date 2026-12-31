@@ -1,0 +1,13 @@
+{
+  "name": "forecast-backtest",
+  "when": "历史预测回测",
+  "tools": [
+    "forecast_power"
+  ],
+  "steps": [
+    "读取同文件历史冻结起点及各时距"
+  ],
+  "evidence": "当前文件版本与范围内可复算的工具记录和引用",
+  "missing": "无冻结预测不估填",
+  "forbid": "跨场泛化"
+}

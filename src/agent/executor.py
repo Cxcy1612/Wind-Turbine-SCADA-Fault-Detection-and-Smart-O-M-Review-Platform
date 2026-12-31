@@ -17,12 +17,57 @@ from .tool_registry import SEARCH, ToolSpec
 from .tracing import digest, safe_args
 from .state import AgentState
 from .config import AgentConfig
+from .governance import active,Controller,Fault,classify,fingerprint
+from .isolation import local_capacity
+
+
+def _version(name,event_id):
+    # 只哈希依赖元信息，事件目录、文件路径和历史标签均不进入轨迹。
+    from ..evidence.repository import ROOT,CAE,EVENT_FILES
+    paths=[ROOT/v for v in FILES.values()]
+    if event_id and str(event_id).isascii() and str(event_id).isdigit():
+        for path in (ROOT/CAE).glob(f"event_{event_id}_*"):
+            paths.extend(path/v for v in EVENT_FILES.values())
+    if name in SEARCH:
+        paths.extend(sorted(p for p in (ROOT/"knowledge_base").rglob("*") if p.is_file()))
+    stamps=[]
+    for path in paths:
+        try:
+            r=path.stat()
+            stamps.append((r.st_size,r.st_mtime_ns,r.st_ctime_ns))
+        except FileNotFoundError:stamps.append(None)
+    return digest(repr(stamps))
 
 
 def cache_key(s, name, args, event):
-    """聚合调用首次返回后才知道风场和机组，存入时用返回值补齐边界。"""
-    return digest(json.dumps([s["run_id"],s["session_id"],s["event_id"],event.get("farm_id",s["farm_id"]),
-                              event.get("asset_id",s["asset_id"]),"history_only",name,args],sort_keys=True))
+    return fingerprint(name,args,dict(run=s["run_id"],user_scope=s["session_id"],event=s["event_id"],
+        farm=event.get("farm_id",s["farm_id"]),asset=event.get("asset_id",s["asset_id"]),
+        window=event.get("analysis_window"),as_of=s.get("as_of"),version=_version(name,s["event_id"]),
+        algorithm="history-gate-v2",mode="history_only"))
+
+
+def _proofs(result,event_id,denied):
+    data=result.get("data",{})
+    if isinstance(data,list):
+        return {"kb/"+h["chunk_id"] for h in data if h["chunk_id"] not in denied}
+    if "base_signal" in data:
+        return {"sensor/"+data["base_signal"]+"/"+(data.get("statistics_type") or "")}
+    # 聚合后的投影不能再把同一条元数据记作进展。排名按新增特征计，不能靠重排或换措辞获益。
+    found={str(event_id)+"/metadata"} if "event_id" in data else set()
+    for field in ("offline_prediction","streaming_detection","early_warning","fusion_result"):
+        if field in data:found.add(str(event_id)+"/"+field)
+    for sensor in data.get("sensor_evidence",{}).get("top_sensors",[]):
+        found.add(str(event_id)+"/"+sensor["feature"])
+    return found
+
+
+def _versioned_retrieve(spec,args,event,config,version):
+    from ..retrieval.search import default_engine
+    # 进程可能跨请求复用。审核资料变化后不能沿用原来进程内的检索快照。
+    if getattr(_versioned_retrieve,"stamp",None)!=version:
+        default_engine.cache_clear()
+        _versioned_retrieve.stamp=version
+    return _retrieve(spec,args,event,config)
 
 
 def _covered_result(s,specs,config,name,args,cache):
@@ -47,6 +92,11 @@ def _covered_result(s,specs,config,name,args,cache):
     if Draft202012Validator(specs[name].output_schema).is_valid(data):
         return dict(data=data)
     return None
+
+
+def safe_chunk(hit):
+    from ..llm.context import safe_document
+    return safe_document(hit)
 
 
 def _retrieve(spec, args, event, config):
@@ -92,7 +142,7 @@ def _retrieve(spec, args, event, config):
 
 
 def execute(s: AgentState, specs: dict[str,ToolSpec], config: AgentConfig) -> dict:
-    """失败只返回错误码。软超时在同步调用返回时检查，不启动不可取消的后台推理。"""
+    """白名单先行，已批准的结果才能进入本轮缓存。受信任的进程只接收已校验参数。"""
     start = perf_counter()
     task = s["current_task"]
     name, stats = task["tool"],dict(s["stats"])
@@ -103,6 +153,7 @@ def execute(s: AgentState, specs: dict[str,ToolSpec], config: AgentConfig) -> di
     cache = dict(s["tool_cache"])
     result, args, error, hit = {}, {}, None, False
     covered=None
+    ctrl=active.get() or Controller(config.limits,slots=local_capacity())
     if spec is None or not spec.read_only:
         error = "tool_not_allowed"
     else:
@@ -111,13 +162,26 @@ def execute(s: AgentState, specs: dict[str,ToolSpec], config: AgentConfig) -> di
             if "event_id" in args and args["event_id"] != s["event_id"]:
                 error = "scope_mismatch"
             elif name=="get_sensor_description" and s["sensor"] and args["sensor"]!=s["sensor"]:
-                error = "scope_mismatch"
+                # 只允许本轮已核验排名内的另一测点。显式点名或延续指代时仍锁定原测点。
+                from .memory import FEATURE,REFER
+                ranked={h["feature"] for h in s["sensor_evidence"].get("top_sensors",[])}
+                if FEATURE.search(s["user_query"]) or REFER.search(s["user_query"]) or args["sensor"] not in ranked:
+                    error="scope_mismatch"
         except (ValueError,TypeError):
             error = "invalid_arguments"
+    request_key=cache_key(s,name if spec else "unregistered",args if not error else {},event)
+    try:
+        row=ctrl.begin(name if spec else "unregistered",request_key,task["supplement"],spec.timeout if spec else None)
+    except Fault as exc:
+        denied=ctrl.blocked(name if spec else "unregistered",request_key,exc.code)
+        return dict(result=dict(error=exc.code),stats=stats,tool_history=s["tool_history"]+[
+            dict(tool_name=denied.pop("tool"),arguments={},summary={},**denied,
+                 execution_time_ms=0.,error_code=exc.code,parameters_valid=False)],
+            errors=s["errors"]+[dict(tool=name if spec else "unregistered",code=exc.code)],routing_reason=exc.code)
+    denied={x for prev in s.get("retrieval",[]) for x in prev["rejected"]}
     if not error:
         stats["valid_arguments"] += 1
-        key = cache_key(s,name,args,event)
-        request_key = key
+        key = request_key
         if key not in cache:
             covered=_covered_result(s,specs,config,name,args,cache)
             if covered:
@@ -128,15 +192,18 @@ def execute(s: AgentState, specs: dict[str,ToolSpec], config: AgentConfig) -> di
             stats["cache_hits"] += 1
             result = deepcopy(cache[key])
         else:
-            stats["executions"] += 1
+            # 正式注册函数均可由 Windows spawn 按模块名加载。单元测试注入的闭包
+            # 可能握有本进程的同步屏障，仅供受控桩使用，不作为业务工具注册。
+            isolated="<locals>" not in getattr(spec.handler,"__qualname__","") and getattr(spec.handler,"__name__","")!="<lambda>"
             try:
                 if name in SEARCH:
                     stats["rag_calls"] += 1
-                    data, info = _retrieve(spec,args,event,config)
+                    data, info = ctrl.attempt(row,_versioned_retrieve,spec,args,event,config,
+                                              _version(name,None),isolated=isolated)
                     stats["reranks"] += int(bool(info["reranker_enabled"]))
                     result = dict(data=data,retrieval=info)
                 else:
-                    data = spec.handler(**args)
+                    data = ctrl.attempt(row,spec.handler,isolated=isolated,**args)
                     if isinstance(data,dict) and "error" in data:
                         code = data["error"]["code"]
                         error = code if re.fullmatch("[a-z_]{1,48}",code) else "tool_error"
@@ -153,16 +220,38 @@ def execute(s: AgentState, specs: dict[str,ToolSpec], config: AgentConfig) -> di
                         if "event_id" in data:
                             key = cache_key(s,name,args,data)
                 json.dumps(result,allow_nan=False)
-                if perf_counter()-start > spec.timeout:
-                    error = "tool_timeout"
-                if not error:
+                ctrl.check(row["deadline"])
+                if request_key!=cache_key(s,name,args,event):error="source_changed"
+                incomplete=isinstance(data,dict) and (data.get("early_warning",{}).get("evidence_available") is False
+                           or name=="get_sensor_errors" and not data.get("sensor_evidence",{}).get("top_sensors"))
+                if not error and not incomplete and result.get("data") and not (name in SEARCH and (
+                        denied.intersection(info["accepted"]) or info["status"]!="sufficient"
+                        or any(not safe_chunk(h) for h in data))):
                     # 同一轮内，首次读取元数据前后的范围键都能找到相同结果。
                     # 仅当前 run_id 可复用，其他风场及机组仍会重新校验。
                     cache[request_key] = cache[key] = deepcopy(result)
-            except Exception:
-                error = "tool_exception"
+            except Exception as exc:
+                error=classify(exc)
+    stats["executions"]+=row["attempts"]
+    stats["tool_calls"]+=row["retries"]
     if error:
         result = dict(error=error)
+    if name in SEARCH and result.get("retrieval"):
+        forbidden=denied|{h["chunk_id"] for h in result["data"] if not safe_chunk(h)}
+        if forbidden:
+            info=result["retrieval"]
+            info["rejected"]=sorted(set(info["rejected"])|forbidden)
+            info["accepted"]=[x for x in info["accepted"] if x not in forbidden]
+            result["data"]=[x for x in result["data"] if x["chunk_id"] in info["accepted"]]
+            if not result["data"]:info["status"]="insufficient_evidence"
+    # 判断是否在重复作同一决定，不因首次查到机组元数据而重置循环窗口。
+    # 实际复用仍用包含机组、数据版本等完整范围的 request_key。
+    row["decision"]=fingerprint(name if spec else "unregistered",args if not error else {},
+                                {"run":s["run_id"],"event":s["event_id"]})
+    row["cache_hit"]=hit
+    row["total_ms"]=round(1000*(perf_counter()-ctrl.start),3)
+    ctrl.finish(row,_proofs(result,s["event_id"],denied),error or None,
+                insufficient=name in SEARCH and not result.get("data"))
     data = result.get("data",{})
     if "retrieval" in result:
         result["retrieval"]["cache_hit"]=hit
@@ -182,6 +271,8 @@ def execute(s: AgentState, specs: dict[str,ToolSpec], config: AgentConfig) -> di
                    summary=summary,cache_hit=hit,execution_time_ms=(perf_counter()-start)*1000,
                    error_code=error,parameters_valid=bool(spec and error not in
                        ("invalid_arguments","scope_mismatch","tool_not_allowed")))
+    history.update({k:v for k,v in row.items() if k not in {"tool","worker_pid"}})
+    history.update(trace_id=s["run_id"],task_id=s["run_id"],run_id=s["run_id"],session_ref=digest(s["session_id"])[:16])
     return dict(stats=stats,tool_cache=cache,result=result,tool_history=s["tool_history"]+[history],
                 errors=s["errors"]+([dict(tool=history["tool_name"],code=error)] if error else []),
                 routing_reason=result.get("retrieval",{}).get("routing_reason") or task["reason"])

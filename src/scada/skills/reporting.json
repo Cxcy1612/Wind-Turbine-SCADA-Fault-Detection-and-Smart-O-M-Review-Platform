@@ -1,0 +1,14 @@
+{
+  "name": "reporting",
+  "when": "汇总并导出",
+  "tools": [
+    "render_report"
+  ],
+  "steps": [
+    "核对逐项来源",
+    "数字和版本"
+  ],
+  "evidence": "当前文件版本与范围内可复算的工具记录和引用",
+  "missing": "仅修订报告后安全降级",
+  "forbid": "执行写操作"
+}

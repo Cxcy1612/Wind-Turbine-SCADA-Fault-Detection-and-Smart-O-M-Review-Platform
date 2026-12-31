@@ -22,6 +22,10 @@ class ChineseReport:
             lines.append(s["clarification"])
         if s["evidence_status"]=="out_of_domain":
             lines.append("该问题超出风电运维知识范围，本次不提供解释。")
+        from .governance import REASONS
+        if s["stop_reason"] in REASONS:
+            detail=s["tool_history"][-1].get("stop_reason") if s["tool_history"] else None
+            lines.append("取证停止　"+REASONS.get(detail,REASONS[s["stop_reason"]])+"。保留已核实结果，缺少进一步独立证据，请人工核对。")
         if s["errors"]:
             code = s["errors"][-1]["code"]
             lines.append(ERRORS.get(code,"工具执行失败，所需证据未完整取得。")+f"（{code}）")
@@ -48,7 +52,7 @@ class ChineseReport:
             lines.append(f"ConvAE　{note}。提前预警不能单独确认真实故障。[convae, warnings, fusion]")
         sensor = s["sensor_evidence"]
         if desc := sensor.get("description"):
-            stat = {"std":"标准差","avg":"均值","max":"最大值","min":"最小值"}.get(s["sensor"].split("_")[-1])
+            stat = {"std":"标准差","avg":"均值","max":"最大值","min":"最小值"}.get((s["sensor"] or desc["base_signal"]).split("_")[-1])
             lines.append(f"测点说明　{s['sensor']} 对应 {desc['physical_description']}，"
                          f"单位 {desc['unit'] or '未提供'}。"+(f"当前特征为{stat}。" if stat else "")+"[dictionary]")
         if sensor.get("top_sensors"):

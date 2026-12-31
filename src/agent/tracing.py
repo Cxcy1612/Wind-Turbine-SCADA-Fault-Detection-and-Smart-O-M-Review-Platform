@@ -22,6 +22,9 @@ def safe_args(args: dict) -> dict:
 def record(state, name, ms, tool):
     """每个实际节点一条记录，工具执行次数不重复计入后续更新节点。"""
     return dict(session_id=digest(state["session_id"]),run_id=state["run_id"],
+                trace_id=state["run_id"],task_id=state["run_id"],
+                tool_execution={k:tool[k] for k in ("status","tool_call_id","fingerprint","started_at","queue_ms",
+                    "retries","attempts","total_ms","new_evidence","remaining","release_ms","error_type","stop_reason","first_failure") if k in tool},
                 node_name=name,step_number=state["current_step"],tool_name=tool.get("tool_name"),
                 tool_arguments=tool.get("arguments",{}),tool_result_summary=tool.get("summary"),
                 execution_time_ms=ms,cache_hit=tool.get("cache_hit",False),

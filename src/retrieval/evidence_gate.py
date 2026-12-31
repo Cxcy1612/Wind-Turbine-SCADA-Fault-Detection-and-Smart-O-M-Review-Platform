@@ -7,6 +7,45 @@ from .router import sensor_ids, HISTORY, MISSING
 from .terms import analyze, compatible, CONCEPTS, contains
 
 
+def check_windows(payload, scope):
+    """M4 曲线证据门。匿名时间轴不沿用历史故障案例的跨机组规则。"""
+    from ..scada.readers import digest, timestamp
+    from datetime import timedelta
+    from math import isfinite
+    try:
+        q, cards = payload["query"], payload["matches"]
+        if (scope != payload["scope"] or len(cards)>5 or len(cards)!=payload["counts"]["returned"]
+                or digest([scope,q,cards]) != payload["frozen"] or q["end"]!=scope["t"]):
+            return False
+        n=scope["hours"]*6
+        step=timedelta(minutes=10)
+        occupied=set()
+        previous=-1
+        for k,c in enumerate([q,*cards]):
+            start=timestamp(c["start"])
+            end=timestamp(c["end"])
+            i=c["index"]
+            if (i<0 or timestamp(scope["axis"])+i*step!=start or end-start!=(n-1)*step or
+                    c["evidence_id"]!=("W"+str(k) if k else "Q")):
+                return False
+            for channel in (["power","wind"] if scope["channels"]=="both" else ["power"]):
+                y=c[channel]["values"]
+                if len(y)!=n or (cards and not all(isfinite(v) for v in y)):
+                    return False
+            if not k:
+                continue
+            if (i%(n+6) or i in occupied or end+6*step>=timestamp(q["start"])
+                    or end+step!=timestamp(c["follow_start"]) or end+6*step!=timestamp(c["follow_end"])
+                    or not all(isfinite(c[key]) and c[key]>=0 for key in ["score","distance","dtw"])
+                    or c["score"]<previous):
+                return False
+            occupied.add(i)
+            previous=c["score"]
+        return True
+    except (KeyError,TypeError,ValueError,OverflowError):
+        return False
+
+
 def in_scope(hit: dict, event: dict | None, as_of: str | None = None) -> bool:
     """对排序后的记录再检查一次边界。历史复核允许未注明日期的通用资料。"""
     historical = hit.get("source_type") == "historical_case"
@@ -124,3 +163,39 @@ def with_model(gate: dict, evidence: dict, gaps: list[dict], question: str) -> d
                 model_status=fusion["integrated_final_status"],
                 requires_human_review=gate["requires_human_review"] or conflict or gap_risk
                 or fusion["integrated_final_status"] == "review_required")
+
+
+def check_m5(result, scope):
+    """只接收同文件同版本的测量分箱或有标识的独立实验。"""
+    from ..scada.profiles import TOOLS
+    from ..scada.readers import digest
+    if result.get("scope")!=scope or scope.get("tool")!=TOOLS.get(scope["mode"]):
+        return False
+    prefix="P" if scope["mode"]=="profiles" else "V"
+    if result.get("evidence_id")!=f"{prefix}-{scope['dataset_id']}-{digest(scope)[:10]}":
+        return False
+    if result.get("seal")!=digest({k:v for k,v in result.items() if k not in ("_blobs","seal")}):
+        return False
+    if prefix=="P":
+        return (scope["farm_id"] in ("B","C") and scope["scale"]=="state0_file_p95"
+                and scope["wind_unit"]=="m/s" and result["fields"]["status"]["verified"]
+                and sum(b["raw"]["n"] for b in result["bins"])==result["counts"]["valid"])
+    return (result.get("is_estimated") is True and result["fields"]["target"]["verified"]
+            and set(result["features"]) <= {"power","wind","ambient","rotor","vibration"}
+            and set(result["experiments"])=={"scatter","hour","day","channel"}
+            and "hold" not in result["experiments"]["channel"]["metrics"])
+
+
+def check_review(r,scope):
+    """校验本轮文件、依赖闭包及证据摘要。文本只接收审核后的片段编号。"""
+    from ..scada.readers import digest
+    from ..scada.orchestrator import NAMES
+    data=r.get("evidence",{})
+    names=scope["plan"]["tools"]
+    return (r.get("scope")==scope and set(data)==set(names) and len(names)==len(set(names))
+        and set(names)<=set(NAMES)-{"render_report"}
+        and all(isinstance(v,dict) for v in data.values())
+        and r.get("seal")==digest([scope,data])
+        and [a["tool"] for a in r["trace"]]==[n for layer in scope["plan"]["layers"] for n in layer]
+        and all(a["evidence_ids"]==[scope["dataset_id"]+"/"+a["tool"]] for a in r["trace"]))
+

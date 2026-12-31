@@ -46,6 +46,8 @@ def update_evidence(s: AgentState) -> dict:
                 update.update(time_gaps=[g for g in event_gaps(model["event_id"])
                                         if datetime.fromisoformat(g["next_time"])<=end],
                               gap_source="reports/CARE_v1_Wind_Farm_C/time_gaps.csv")
+    if s["tool_history"] and "new_evidence" in s["tool_history"][-1]:
+        progress=s["tool_history"][-1]["new_evidence"]>0
     update["no_progress"] = 0 if progress else s["no_progress"]+1
     return update
 

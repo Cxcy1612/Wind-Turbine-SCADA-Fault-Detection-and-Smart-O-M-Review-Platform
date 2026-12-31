@@ -2,6 +2,7 @@
 from ..retrieval.router import MISSING
 from ..retrieval.terms import analyze
 from .config import AgentConfig
+from .governance import active,REASONS,Limits
 from .planner import task
 from .state import AgentState
 from .tool_registry import SEARCH
@@ -32,7 +33,18 @@ def supplement(s: AgentState):
     return None
 
 
+def stalled(s):
+    ctrl=active.get()
+    return s["no_progress"] >= (ctrl.limits if ctrl else Limits()).rule_stalled
+
+
 def decide(s: AgentState, config: AgentConfig) -> dict:
+    if active.get() and active.get().stop:
+        reason=active.get().stop
+        return dict(stop_reason="no_progress" if reason in {"repeat","periodic"} else reason,
+                    routing_reason=REASONS[reason],requires_human_review=True)
+    if stalled(s):
+        return dict(stop_reason="no_progress",routing_reason="连续未获得新证据",requires_human_review=True)
     if s["errors"]:
         code = s["errors"][-1]["code"]
         return dict(stop_reason=code if code in {"event_not_found","sensor_not_found"} else "tool_error",
@@ -41,8 +53,6 @@ def decide(s: AgentState, config: AgentConfig) -> dict:
         return dict(stop_reason="model_conflict",routing_reason="保留原始冲突，停止补查")
     if s["evidence_status"]=="sufficient":
         return dict(stop_reason="completed",routing_reason="计划完成且有证据")
-    if s["no_progress"]>=2:
-        return dict(stop_reason="no_progress",routing_reason="连续两次未获得新证据")
     job = supplement(s)
     if job:
         if s["stats"]["supplements"]>=config.max_supplements:
@@ -58,6 +68,6 @@ def dispatch(s: AgentState) -> str:
 
 
 def after_update(s: AgentState) -> str:
-    if s["errors"] or not s["pending_tasks"] or s["no_progress"]>=2:
+    if (active.get() and active.get().stop) or s["errors"] or not s["pending_tasks"] or stalled(s):
         return "validate_evidence"
     return "select_tool"

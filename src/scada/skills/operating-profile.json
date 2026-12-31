@@ -1,0 +1,15 @@
+{
+  "name": "operating-profile",
+  "when": "机组对标与虚拟测点",
+  "tools": [
+    "compare_operating_profiles",
+    "evaluate_virtual_sensor"
+  ],
+  "steps": [
+    "检查量纲",
+    "同风速覆盖和遮挡范围"
+  ],
+  "evidence": "当前文件版本与范围内可复算的工具记录和引用",
+  "missing": "不足时不排名不评分",
+  "forbid": "实测回填或绝对排名"
+}

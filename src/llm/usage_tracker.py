@@ -1,6 +1,8 @@
 """每轮共用一个预算，包含失败尝试和重试。估算值只用于限流，不算作账单。"""
 from time import perf_counter,sleep
 import re
+import random
+from ..agent.governance import active
 from .base import LLMError,encode
 from .config import LLMConfig
 from .context import sensitive
@@ -55,7 +57,9 @@ class UsageTracker:
                     seconds=round(max(0,c.max_execution_time-(perf_counter()-self.start)),3))
 
     def summary(self):
-        return summarize_calls(self.calls,remote=self.remote)
+        return dict(summarize_calls(self.calls,remote=self.remote),
+                    token_source="provider" if self.remote else "mock",
+                    estimated_budget_charge=self.total_used if not self.remote else None)
 
     @staticmethod
     def estimate(body):
@@ -70,7 +74,10 @@ class UsageTracker:
         attempts=1 if stage=="decision_repair" else self.cfg.max_retries+1
         logical_index=len(self.calls)-self.retries+1
         for attempt in range(attempts):
+            ctrl=active.get()
+            if ctrl:ctrl.check()
             rem = self.remaining()
+            if ctrl:rem["seconds"]=min(rem["seconds"],max(0,ctrl.end-perf_counter()))
             if not rem["seconds"]:
                 raise LLMError("time_budget")
             if rem["llm"]<=reserve_calls:
@@ -138,6 +145,7 @@ class UsageTracker:
                 error_code=error.code if error else None,**values))
             if self.in_used>self.cfg.max_input_tokens or self.out_used>self.cfg.max_output_tokens or self.total_used>self.cfg.max_total_tokens:
                 raise LLMError("token_budget")
+            if ctrl:ctrl.check()
             if not self.remaining()["seconds"]:
                 raise LLMError("time_budget")
             if not error:
@@ -147,4 +155,10 @@ class UsageTracker:
                 raise error
             if not error.retryable or attempt+1>=attempts:
                 raise error
-            sleep(min(.25*(attempt+1),self.remaining()["seconds"]))
+            # 额度不足时连退避也不等待。单次模型尝试与工具重试分别计数。
+            if self.remaining()["llm"]<=reserve_calls:raise LLMError("llm_budget")
+            delay=min(.25*2**attempt*random.uniform(.8,1.2),self.remaining()["seconds"])
+            if ctrl:
+                ctrl.cancel.wait(min(delay,max(0,ctrl.end-perf_counter())))
+                ctrl.check()
+            else:sleep(delay)

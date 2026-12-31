@@ -88,6 +88,9 @@ Thumbs.db
 # Phase 4A 独立依赖与本机会话日志
 /.agent_deps/
 /.agent_logs/
+/.web_deps/
+/.scada_cache/
+/.pnpm-store/
 
 # 仅提交可复用的代码、文档与成图，原始记录和机器生成的明细留在本机
 /.viz_deps/

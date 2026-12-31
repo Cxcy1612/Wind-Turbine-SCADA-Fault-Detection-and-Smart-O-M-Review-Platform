@@ -1,0 +1,9 @@
+# 使用 --target .scada_cache/ml8 --no-deps，复用 Web 环境的 numpy 等依赖
+torch==2.6.0
+lightgbm==4.6.0
+scipy==1.15.3
+sympy==1.13.1
+mpmath
+filelock
+networkx
+fsspec

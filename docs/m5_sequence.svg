@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 902" role="img" aria-label="工具调用与证据回传">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#466575"/></marker></defs>
+<style>text{font:17px 'Microsoft YaHei',sans-serif;fill:#23415a}.title{font-weight:bold;font-size:28px}.name{font-weight:bold;font-size:18px}.detail{font-size:16px;fill:#455f71}.arrow{stroke:#466575;stroke-width:1.7;fill:none;marker-end:url(#arrow)}</style>
+<rect width="100%" height="100%" fill="#f6f9fb"/>
+<text class="title" x="36" y="50">工具调用与证据回传</text>
+<text class="detail" x="36" y="84">M5　/　计算在受控工作进程中执行，追问只读当前任务的冻结结果。</text>
+<line x1="130" x2="130" y1="164" y2="872" stroke="#9eb1bb" stroke-dasharray="4 5"/>
+<rect x="26" y="112" width="208" height="94" rx="10" stroke="#a1baca" fill="#eef4fc"/><text text-anchor="middle" x="130" y="148" class="name">Vue 3</text><text text-anchor="middle" x="130" y="177" class="detail">操作与展示</text>
+<line x1="370" x2="370" y1="164" y2="872" stroke="#9eb1bb" stroke-dasharray="4 5"/>
+<rect x="266" y="112" width="208" height="94" rx="10" stroke="#a1baca" fill="#eef4fc"/><text text-anchor="middle" x="370" y="148" class="name">FastAPI</text><text text-anchor="middle" x="370" y="177" class="detail">线程与文件授权</text>
+<line x1="610" x2="610" y1="164" y2="872" stroke="#9eb1bb" stroke-dasharray="4 5"/>
+<rect x="506" y="112" width="208" height="94" rx="10" stroke="#a1baca" fill="#eef4fc"/><text text-anchor="middle" x="610" y="148" class="name">M2 / SQLite</text><text text-anchor="middle" x="610" y="177" class="detail">任务与结果存储</text>
+<line x1="850" x2="850" y1="164" y2="872" stroke="#9eb1bb" stroke-dasharray="4 5"/>
+<rect x="746" y="112" width="208" height="94" rx="10" stroke="#a1baca" fill="#ddf3eb"/><text text-anchor="middle" x="850" y="148" class="name">LangGraph</text><text text-anchor="middle" x="850" y="177" class="detail">工具与问答</text>
+<line x1="1090" x2="1090" y1="164" y2="872" stroke="#9eb1bb" stroke-dasharray="4 5"/>
+<rect x="986" y="112" width="208" height="94" rx="10" stroke="#a1baca" fill="#eef4fc"/><text text-anchor="middle" x="1090" y="148" class="name">Evidence Gate</text><text text-anchor="middle" x="1090" y="177" class="detail">证据校验</text>
+<path class="arrow" d="M130 250H370" />
+<text x="250" y="241" text-anchor="middle">1　申请专属线程</text>
+<path class="arrow" d="M130 293H370" />
+<text x="250" y="284" text-anchor="middle">2　提交数据范围</text>
+<path class="arrow" d="M370 336H610" />
+<text x="490" y="327" text-anchor="middle">3　幂等建任务</text>
+<path class="arrow" d="M610 379H130" stroke-dasharray="7 5"/>
+<text x="370" y="370" text-anchor="middle">4　SSE 进度与游标补发</text>
+<path class="arrow" d="M610 422H850" />
+<text x="730" y="413" text-anchor="middle">5　逐文件派发</text>
+<path class="arrow" d="M850 465H1090" />
+<text x="970" y="456" text-anchor="middle">6　工具输出与摘要</text>
+<path class="arrow" d="M1090 508H850" stroke-dasharray="7 5"/>
+<text x="970" y="499" text-anchor="middle">7　校验证据</text>
+<path class="arrow" d="M850 551H610" stroke-dasharray="7 5"/>
+<text x="730" y="542" text-anchor="middle">8　原子保存</text>
+<path class="arrow" d="M610 594H130" stroke-dasharray="7 5"/>
+<text x="370" y="585" text-anchor="middle">9　终态事件</text>
+<path class="arrow" d="M130 637H370" />
+<text x="250" y="628" text-anchor="middle">10　结果或追问</text>
+<path class="arrow" d="M370 680H610" />
+<text x="490" y="671" text-anchor="middle">11　校验当前任务</text>
+<path class="arrow" d="M610 723H850" />
+<text x="730" y="714" text-anchor="middle">12　冻结快照</text>
+<path class="arrow" d="M850 766H1090" />
+<text x="970" y="757" text-anchor="middle">13　复核范围与版本</text>
+<path class="arrow" d="M850 809H370" stroke-dasharray="7 5"/>
+<text x="610" y="800" text-anchor="middle">14　同权汇总或遮挡解释</text>
+<path class="arrow" d="M370 852H130" stroke-dasharray="7 5"/>
+<text x="250" y="843" text-anchor="middle">15　引用与执行详情</text>
+</svg>

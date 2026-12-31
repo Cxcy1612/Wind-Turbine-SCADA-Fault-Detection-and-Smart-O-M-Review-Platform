@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 869" width="1200" height="869" role="img"><title>M4　冻结排名与读取历史续段的调用顺序</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#356477"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#183852;text-anchor:middle;font-size:18px}.name{font-size:20px;font-weight:bold}.light{fill:#fff}.info{font-size:16px;fill:#446177}.link{fill:none;stroke:#356477;stroke-width:2;marker-end:url(#arrow)}</style>
+<rect width="100%" height="100%" fill="#f5f9fa"/><text x="600" y="46" style="font-size:28px;font-weight:bold">M4　冻结排名与读取历史续段的调用顺序</text>
+<rect x="21" y="80" width="198" height="54" rx="7" fill="#153952"/><text x="120" y="114" class="name light">工作台</text><path d="M120 134 V820" stroke="#86aaad" stroke-dasharray="6 4"/>
+<rect x="261" y="80" width="198" height="54" rx="7" fill="#153952"/><text x="360" y="114" class="name light">FastAPI</text><path d="M360 134 V820" stroke="#86aaad" stroke-dasharray="6 4"/>
+<rect x="501" y="80" width="198" height="54" rx="7" fill="#153952"/><text x="600" y="114" class="name light">M2 / SQLite</text><path d="M600 134 V820" stroke="#86aaad" stroke-dasharray="6 4"/>
+<rect x="741" y="80" width="198" height="54" rx="7" fill="#153952"/><text x="840" y="114" class="name light">LangGraph</text><path d="M840 134 V820" stroke="#86aaad" stroke-dasharray="6 4"/>
+<rect x="981" y="80" width="198" height="54" rx="7" fill="#153952"/><text x="1080" y="114" class="name light">SCADA 投影</text><path d="M1080 134 V820" stroke="#86aaad" stroke-dasharray="6 4"/><text x="240" y="168" class="info">1　提交文件与选区</text><path class="link" d="M120 177 H354"/>
+<text x="480" y="216" class="info">2　校验归属 · 建立任务</text><path class="link" d="M360 225 H594"/>
+<text x="720" y="264" class="info">3　领取文件级任务</text><path class="link" d="M600 273 H834"/>
+<text x="960" y="312" class="info">4　读取已测输入</text><path class="link" d="M840 321 H1074"/>
+<text x="960" y="360" class="info">5　连续窗口</text><path class="link" d="M1080 369 H846"/>
+<text x="720" y="408" class="info">6　排序、核验与冻结 W</text><path class="link" d="M840 417 H606"/>
+<text x="360" y="456" class="info">7　SSE 终态与授权结果读取</text><path class="link" d="M600 465 H126"/>
+<text x="240" y="504" class="info">8　追问后续一小时</text><path class="link" d="M120 513 H354"/>
+<text x="480" y="552" class="info">9　核对活动任务与摘要</text><path class="link" d="M360 561 H594"/>
+<text x="720" y="600" class="info">10　加载冻结证据</text><path class="link" d="M600 609 H834"/>
+<text x="960" y="648" class="info">11　读取对应六格</text><path class="link" d="M840 657 H1074"/>
+<text x="960" y="696" class="info">12　F 证据及缺测标记</text><path class="link" d="M1080 705 H846"/>
+<text x="720" y="744" class="info">13　保存续段与调用详情</text><path class="link" d="M840 753 H606"/>
+<text x="360" y="792" class="info">14　通过 API 返回实测、来源及解释</text><path class="link" d="M600 801 H126"/>
+</svg>

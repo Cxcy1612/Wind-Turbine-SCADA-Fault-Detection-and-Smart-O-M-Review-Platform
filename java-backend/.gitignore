@@ -1,0 +1,12 @@
+/target/
+/.local/
+/.classpath
+/.project
+/.settings/
+*.db
+*.trace.db
+*.pid
+*.log
+*.log.*
+/.idea/
+/.vscode/
